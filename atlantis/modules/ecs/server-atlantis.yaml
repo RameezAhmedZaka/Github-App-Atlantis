@@ -1,0 +1,19 @@
+
+ repos:
+  - id: github.com/RameezAhmedZaka/ECS-Atlantis
+    allow_custom_workflows: true
+    allowed_overrides:
+      - apply_requirements
+      - workflow
+      - plan_requirements
+      - repo_locks
+    apply_requirements: []
+    repo_locking: false  
+    pre_workflow_hooks:
+      - run: |
+          find . -type f -name "*.tmp" -delete
+          chmod +x ./repo-config-generator.sh
+          ./repo-config-generator.sh
+        description: Generating configs
+
+
